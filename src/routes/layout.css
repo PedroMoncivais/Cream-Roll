@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+@plugin "daisyui";
+
+
+/* ── Brand Tokens ── */
+:root {
+  --brand: #b91c1c;
+  --brand-hover: #991b1b;
+  --heading-color: #1c1917;
+  --text-muted: #a8a29e;
+  --cream: #fdf8f3;
+  --border-color: #e7e5e4;
+}
+
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--heading-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Heading font ── */
+.font-heading {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ── Brand color utilities ── */
+.text-brand   { color: var(--brand); }
+.bg-brand     { background-color: var(--brand); }
+.border-brand { border-color: var(--brand); }
+.hover\:text-brand:hover { color: var(--brand); }
+.hover\:bg-brand-hover:hover { background-color: var(--brand-hover); }
+.text-heading { color: var(--heading-color); }
+.text-muted   { color: var(--text-muted); }
+.bg-cream     { background-color: var(--cream); }
+.border-border { border-color: var(--border-color); }
+
+/* ── Animations ── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1); }
+}
+
+@keyframes shine {
+  0%   { transform: translateX(-100%) skewX(-20deg); }
+  100% { transform: translateX(200%) skewX(-20deg); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.9s ease-out forwards;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 8s ease-out forwards;
+}
+
+/* ── Glassmorphism helper ── */
+.glass-card {
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* ── Nav link active ── */
+.nav-link-active {
+  color: var(--brand);
+}
